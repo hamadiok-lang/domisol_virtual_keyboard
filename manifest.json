@@ -1,0 +1,25 @@
+{
+  "name": "DOMISOL Virtual Keyboard",
+  "short_name": "DOMISOL",
+  "description": "Virtual Keyboard 128 suara GM1 + 20 companion drum & perkusi, 100% offline di Android & PC.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
