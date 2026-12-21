@@ -1,7 +1,7 @@
 {
   "app": "DOMISOL Virtual Keyboard",
-  "version": "2.1",
+  "version": "2.2",
   "build": "2026-12-21",
-  "cacheName": "domisol-vk-v2.1",
-  "notes": "Perbaikan tombol transpose Android, samakan label Piano/Akord, perhalus kalimat donasi, preview link WhatsApp."
+  "cacheName": "domisol-vk-v2.2",
+  "notes": "Reverb Studio ringan & optimasi anti-delay Android, tombol kiri-kanan beat di Rhythm (default 1. Pop 8-Beat), EXIT menampilkan About 3 detik, Tema pindah ke bar atas & LCD Info diperbesar."
 }

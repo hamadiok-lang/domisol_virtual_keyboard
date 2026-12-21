@@ -1,8 +1,8 @@
 /* =====================================================================
-   DOMISOL VIRTUAL KEYBOARD v2.1 — Service Worker (PC & Android PWA)
+   DOMISOL VIRTUAL KEYBOARD v2.2 — Service Worker (PC & Android PWA)
    Pastikan CACHE_NAME selalu dinaikkan setiap rilis versi baru di GitHub.
    ===================================================================== */
-const CACHE_NAME = "domisol-vk-v2.1";
+const CACHE_NAME = "domisol-vk-v2.2";
 const CACHE_PREFIX = "domisol-vk-";
 
 const CORE_ASSETS = [

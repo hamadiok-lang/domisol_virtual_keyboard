@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#0f1428">
     <meta name="application-name" content="DOMISOL Virtual Keyboard">
-    <meta name="description" content="DOMISOL Virtual Keyboard v2.1 (GM-128) — Synthesizer dan keyboard virtual offline untuk PC dan Android.">
+    <meta name="description" content="DOMISOL Virtual Keyboard v2.2 (GM-128) — Synthesizer dan keyboard virtual offline untuk PC dan Android.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="DOMISOL Virtual Keyboard v2.1">
+    <meta property="og:title" content="DOMISOL Virtual Keyboard v2.2">
     <meta property="og:description" content="Synthesizer dan keyboard virtual GM-128 offline untuk latihan solfège (Do-Re-Mi), not angka, dan akord di PC &amp; Android.">
     <meta property="og:url" content="https://hamadiok-lang.github.io/domisol_virtual_keyboard/">
     <meta property="og:image" content="https://hamadiok-lang.github.io/domisol_virtual_keyboard/og-preview.jpg">
@@ -15,7 +15,7 @@
     <meta property="og:image:width" content="512">
     <meta property="og:image:height" content="512">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="DOMISOL Virtual Keyboard v2.1">
+    <meta name="twitter:title" content="DOMISOL Virtual Keyboard v2.2">
     <meta name="twitter:description" content="Synthesizer dan keyboard virtual GM-128 offline untuk latihan solfège (Do-Re-Mi), not angka, dan akord di PC &amp; Android.">
     <meta name="twitter:image" content="https://hamadiok-lang.github.io/domisol_virtual_keyboard/og-preview.jpg">
     <meta name="mobile-web-app-capable" content="yes">
@@ -27,12 +27,12 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-    <title>DOMISOL Virtual Keyboard v2.1</title>
+    <title>DOMISOL Virtual Keyboard v2.2</title>
     <style>
         /* =====================================================================
-           DOMISOL VIRTUAL KEYBOARD v2.1 (GM-128 STUDIO)
+           DOMISOL VIRTUAL KEYBOARD v2.2 (GM-128 STUDIO)
            100% Offline Web Audio API Synthesizer · PC & Android PWA
-           Aturan Versi: minor maks 9 → rollover mayor+1, minor=0 (v2.0 → v2.1)
+           Aturan Versi: minor maks 9 → rollover mayor+1, minor=0 (v2.1 → v2.2)
            ===================================================================== */
 
         /* =====================================================================
@@ -693,6 +693,15 @@
             gap: 6px;
             flex-shrink: 0;
         }
+        .top-actions #themeSelect {
+            width: auto;
+            min-width: 96px;
+            max-width: 152px;
+            height: 26px;
+            font-size: 0.68rem;
+            padding: 2px 5px;
+            flex-shrink: 1;
+        }
 
         .btn {
             background: var(--ctrl-bg);
@@ -883,6 +892,23 @@
             gap: 5px;
             min-width: 0;
             min-height: 0;
+        }
+        .drum-nav-row {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            min-width: 0;
+        }
+        .drum-nav-row #drumStyleSelect {
+            flex: 1 1 0;
+            width: 0;
+            min-width: 0;
+        }
+        .drum-nav-row .btn-sq {
+            width: 24px;
+            height: 28px;
+            font-size: 0.64rem;
+            flex-shrink: 0;
         }
         .arranger-grid {
             display: grid;
@@ -1113,26 +1139,26 @@
             box-shadow: 0 1px 4px rgba(0,0,0,0.45);
         }
 
-        /* Kotak 4: INFO & TEMA (LCD Diperbesar!) */
+        /* Kotak 4: INFO (LCD Diperbesar karena Tema pindah ke bar atas) */
         .lcd {
             flex: 1 1 auto;
-            min-height: 54px;
+            min-height: 76px;
             background: var(--lcd-bg);
             border: 1.5px solid var(--lcd-border);
             border-radius: 7px;
-            padding: 6px 8px;
+            padding: 8px 10px;
             font-family: var(--font-mono);
             color: var(--lcd-text);
             display: flex;
             flex-direction: column;
             justify-content: space-evenly;
-            gap: 2px;
+            gap: 4px;
             overflow: hidden;
             box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
         }
         .lcd-line {
-            font-size: 0.66rem;
-            line-height: 1.25;
+            font-size: 0.76rem;
+            line-height: 1.32;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -1142,7 +1168,7 @@
         }
         .lcd-line strong {
             color: var(--lcd-sub);
-            font-size: 0.72rem;
+            font-size: 0.88rem;
             font-weight: 800;
             white-space: nowrap;
             overflow: hidden;
@@ -1342,6 +1368,10 @@
         .key-black.sustained:not(.active):not(.chord-active) {
             background: var(--black-sus);
         }
+        body.is-mobile .key-white,
+        body.is-mobile .key-black {
+            transition: none;
+        }
 
         .key-label {
             font-size: 0.6rem;
@@ -1399,11 +1429,24 @@
             border-bottom: 1.5px solid var(--border-subtle);
             flex-shrink: 0;
         }
+        .modal-hdr-left {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
         .modal-hdr h2 {
             font-size: 1.05rem;
             color: var(--accent);
             font-weight: 800;
         }
+        .exit-countdown {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent-warn);
+            line-height: 1.25;
+        }
+        .exit-countdown:empty { display: none; }
         .modal-hdr .btn-x {
             width: 32px;
             height: 32px;
@@ -1528,6 +1571,8 @@
             .mode-btn { padding: 3px 8px; font-size: 0.62rem; }
             .btn { padding: 3px 7px; font-size: 0.62rem; }
             .btn-sq { width: 22px; height: 22px; font-size: 0.68rem; }
+            .top-actions { gap: 4px; }
+            .top-actions #themeSelect { min-width: 68px; max-width: 96px; height: 22px; font-size: 0.56rem; padding: 1px 3px; }
             .version-badge { font-size: 0.6rem; padding: 3px 6px; }
             .four-boxes { flex: 0 0 38%; min-height: 112px; gap: 5px; }
             .box { padding: 4px 6px; gap: 3px; border-radius: 8px; }
@@ -1537,6 +1582,8 @@
             #styleBox select { height: 26px; font-size: 0.64rem; }
             .lbl { font-size: 0.56rem; }
             .rhythm-cols { gap: 5px; }
+            .drum-nav-row { gap: 2px; }
+            .drum-nav-row .btn-sq { width: 20px; height: 22px; font-size: 0.56rem; }
             .arranger-grid { gap: 4px; }
             .arr-btn { min-height: 20px; padding: 2px; }
             .arr-btn .arr-main { font-size: 0.56rem; }
@@ -1553,9 +1600,9 @@
             .slider-val { font-size: 0.58rem; }
             .slider { height: 5px; }
             .slider::-webkit-slider-thumb { width: 13px; height: 13px; }
-            .lcd { padding: 3px 6px; min-height: 40px; }
-            .lcd-line { font-size: 0.56rem; }
-            .lcd-line strong { font-size: 0.6rem; }
+            .lcd { padding: 5px 8px; min-height: 58px; gap: 2px; }
+            .lcd-line { font-size: 0.65rem; line-height: 1.28; }
+            .lcd-line strong { font-size: 0.72rem; }
             .pct { font-size: 0.58rem; min-width: 28px; }
             .chord-top-combos { gap: 4px; }
             .chord-combo-wrap select { height: 21px; font-size: 0.58rem; }
@@ -1567,6 +1614,7 @@
             .modal-card { width: min(92%, 680px); height: min(82%, 340px); }
             .modal-hdr { padding: 6px 12px; }
             .modal-hdr h2 { font-size: 0.88rem; }
+            .exit-countdown { font-size: 0.62rem; }
             .about-grid { padding: 8px 12px; gap: 10px; }
             .about-col, .about-list { font-size: 0.7rem; gap: 4px; }
             .donate-panel { padding: 9px 11px; gap: 8px; }
@@ -1600,8 +1648,34 @@
         <div class="top-actions">
             <button type="button" class="btn btn-sq" id="fsBtn" title="Layar Penuh">⛶</button>
             <button type="button" class="btn btn-install" id="installBtn" title="Install Aplikasi">📲 Install</button>
+            <select id="themeSelect" aria-label="20 Tema Warna Piano">
+                    <optgroup label="Kalem / Dewasa (10)">
+                        <option value="obsidian" selected>1. Obsidian Studio</option>
+                        <option value="pearl">2. Pearl Classic</option>
+                        <option value="walnut">3. Walnut Kayu</option>
+                        <option value="ocean">4. Ocean Calm</option>
+                        <option value="emerald">5. Emerald Sage</option>
+                        <option value="midnight-gold">6. Midnight Gold</option>
+                        <option value="vintage-cream">7. Vintage Cream</option>
+                        <option value="slate-linen">8. Slate Linen</option>
+                        <option value="warm-espresso">9. Warm Espresso</option>
+                        <option value="rosewood">10. Rosewood Elegan</option>
+                    </optgroup>
+                    <optgroup label="Ceria / Gradien &amp; Pelangi (10)">
+                        <option value="pelangi-ceria">11. Pelangi Ceria (Tuts Pelangi)</option>
+                        <option value="pelangi-neon">12. Pelangi Neon (Tuts Glow)</option>
+                        <option value="pastel-rainbow">13. Pelangi Pastel (Tuts Pastel)</option>
+                        <option value="ocean-rainbow">14. Ocean Wave Rainbow</option>
+                        <option value="royal-violet">15. Royal Violet (Gradien)</option>
+                        <option value="cyber-graphite">16. Cyber Graphite (Gradien)</option>
+                        <option value="sunset-coral">17. Sunset Coral (Gradien)</option>
+                        <option value="aurora-borealis">18. Aurora Borealis (Gradien)</option>
+                        <option value="berry-pop">19. Berry Pop (Gradien Ceria)</option>
+                        <option value="citrus-spark">20. Citrus Spark (Gradien Cerah)</option>
+                    </optgroup>
+                </select>
             <button type="button" class="btn btn-about" id="aboutBtn">ABOUT</button>
-            <span class="version-badge" id="versionBadge" title="Versi Aplikasi (minor maks 9)">v2.1</span>
+            <span class="version-badge" id="versionBadge" title="Versi Aplikasi (minor maks 9)">v2.2</span>
             <button type="button" class="btn btn-exit" id="exitBtn">EXIT</button>
         </div>
     </header>
@@ -1649,11 +1723,15 @@
             <div class="rhythm-cols">
                 <div class="rhythm-left">
                     <select id="drumCatSelect" aria-label="6 Kategori Style Beat"></select>
-                    <select id="drumStyleSelect" aria-label="22 Sub-Style Beat"></select>
+                    <div class="drum-nav-row">
+                        <button type="button" class="btn btn-sq" id="drumPrevBtn" aria-label="Beat Sebelumnya" title="Beat Sebelumnya">◀</button>
+                        <select id="drumStyleSelect" aria-label="22 Sub-Style Beat"></select>
+                        <button type="button" class="btn btn-sq" id="drumNextBtn" aria-label="Beat Berikutnya" title="Beat Berikutnya">▶</button>
+                    </div>
                     <div class="row" style="justify-content:space-between; gap:5px;">
                         <span class="lbl">BPM</span>
                         <button type="button" class="btn btn-sq" id="bpmDown" aria-label="Kurangi BPM">−</button>
-                        <span class="pill" id="bpmVal" title="Klik reset BPM bawaan">110</span>
+                        <span class="pill" id="bpmVal" title="Klik reset BPM bawaan">108</span>
                         <button type="button" class="btn btn-sq" id="bpmUp" aria-label="Tambah BPM">+</button>
                     </div>
                     <div class="row" style="gap:5px;">
@@ -1798,46 +1876,17 @@
             </div>
         </div>
 
-        <!-- KOTAK 4: 4. INFO & TEMA (LCD diperbesar + 20 Tema) -->
+        <!-- KOTAK 4: 4. INFO (LCD diperbesar; Tema berada di bar atas) -->
         <div class="box" id="infoBox">
             <div class="box-hdr">
-                <span class="box-title">4. INFO &amp; TEMA</span>
+                <span class="box-title">4. INFO</span>
                 <span class="lbl" id="polyInfo" style="font-family:var(--font-mono);color:var(--accent);">V:0</span>
             </div>
             <div class="lcd" aria-live="polite">
                 <div class="lcd-line"><strong id="lcdStyle">001 Acoustic Grand Piano</strong></div>
-                <div class="lcd-line"><span id="lcdComp">Rhy: Dangdut Klasik · 110 · OFF</span></div>
+                <div class="lcd-line"><span id="lcdComp">Rhy: Pop 8-Beat · 108 · OFF</span></div>
                 <div class="lcd-line"><span id="lcdMeta">Kunci: C · TR: 0 · SUS: OFF</span></div>
                 <div class="lcd-line"><span id="lcdNotes">Nada: Siap (PC: Z = Do)</span></div>
-            </div>
-            <div class="row" style="gap:5px;">
-                <span class="lbl">Tema</span>
-                <select id="themeSelect" aria-label="20 Tema Warna Piano">
-                    <optgroup label="Kalem / Dewasa (10)">
-                        <option value="obsidian" selected>1. Obsidian Studio</option>
-                        <option value="pearl">2. Pearl Classic</option>
-                        <option value="walnut">3. Walnut Kayu</option>
-                        <option value="ocean">4. Ocean Calm</option>
-                        <option value="emerald">5. Emerald Sage</option>
-                        <option value="midnight-gold">6. Midnight Gold</option>
-                        <option value="vintage-cream">7. Vintage Cream</option>
-                        <option value="slate-linen">8. Slate Linen</option>
-                        <option value="warm-espresso">9. Warm Espresso</option>
-                        <option value="rosewood">10. Rosewood Elegan</option>
-                    </optgroup>
-                    <optgroup label="Ceria / Gradien &amp; Pelangi (10)">
-                        <option value="pelangi-ceria">11. Pelangi Ceria (Tuts Pelangi)</option>
-                        <option value="pelangi-neon">12. Pelangi Neon (Tuts Glow)</option>
-                        <option value="pastel-rainbow">13. Pelangi Pastel (Tuts Pastel)</option>
-                        <option value="ocean-rainbow">14. Ocean Wave Rainbow</option>
-                        <option value="royal-violet">15. Royal Violet (Gradien)</option>
-                        <option value="cyber-graphite">16. Cyber Graphite (Gradien)</option>
-                        <option value="sunset-coral">17. Sunset Coral (Gradien)</option>
-                        <option value="aurora-borealis">18. Aurora Borealis (Gradien)</option>
-                        <option value="berry-pop">19. Berry Pop (Gradien Ceria)</option>
-                        <option value="citrus-spark">20. Citrus Spark (Gradien Cerah)</option>
-                    </optgroup>
-                </select>
             </div>
             <div class="row" style="gap:5px;">
                 <button type="button" class="btn btn-sq btn-mute" id="muteBtn" aria-label="Mute">🔊</button>
@@ -1855,12 +1904,15 @@
     <div class="modal-backdrop" id="aboutModal">
         <div class="modal-card">
             <div class="modal-hdr">
-                <h2>Tentang DOMISOL Virtual Keyboard v2.1</h2>
+                <div class="modal-hdr-left">
+                    <h2>Tentang DOMISOL Virtual Keyboard v2.2</h2>
+                    <span class="exit-countdown" id="exitCountdownNote" aria-live="polite"></span>
+                </div>
                 <button type="button" class="btn btn-x" id="aboutCloseX" aria-label="Tutup">✕</button>
             </div>
             <div class="about-grid">
                 <div class="about-col">
-                    <p><strong>DOMISOL Virtual Keyboard v2.1 (GM-128)</strong> — Synthesizer &amp; keyboard virtual lengkap yang berjalan offline di PC dan Android.</p>
+                    <p><strong>DOMISOL Virtual Keyboard v2.2 (GM-128)</strong> — Synthesizer &amp; keyboard virtual lengkap yang berjalan offline di PC dan Android.</p>
                     <ul class="about-list">
                         <li>✔ 128 suara General MIDI 1 dalam 16 kategori</li>
                         <li>✔ 22 Rhythm (6 kategori) + 6 tombol Arranger (Intro, Main-A/B, Fill-A/B, Ending)</li>
@@ -2198,7 +2250,7 @@
 
     const PRESETS = GM_LIST.map(i => buildGMPreset(i.prog));
 
-    const MAX_POLYPHONY = 28;
+    const MAX_POLYPHONY = IS_MOBILE ? 14 : 28;
     const SUSTAIN_HOLD_SEC = 2.0; // Sustain ON menahan nada tepat 2 detik
 
     const PC_KEY_MAP = [
@@ -2225,13 +2277,13 @@
 
     const state = {
         progIdx: 0,
-        rhythmCatId: "nusa",
-        compIdx: 4, // Dangdut Klasik default
+        rhythmCatId: "pop",
+        compIdx: 0, // 1. Pop 8-Beat default
         drumPlaying: false,
         arrSection: "off", // off | intro | mainA | mainB | fillA | fillB | ending
         arrNext: null,     // mainA | mainB | stop
         crashNext: false,
-        bpm: 110,
+        bpm: 108,
         drumVol: 0.95,
         sustain: false,
         transpose: 0,
@@ -2267,7 +2319,8 @@
     function ensureAudio() {
         if (!audioCtx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new Ctx();
+            try { audioCtx = new Ctx({ latencyHint: "interactive" }); }
+            catch (_) { audioCtx = new Ctx(); }
 
             const limiter = audioCtx.createDynamicsCompressor();
             limiter.threshold.value = -5;
@@ -2287,10 +2340,10 @@
             drumMasterGain = audioCtx.createGain();
             drumMasterGain.gain.value = state.drumVol * 1.35;
 
-            dryBus = audioCtx.createGain(); dryBus.gain.value = 0.9;
-            revBus = audioCtx.createGain(); revBus.gain.value = 0.3;
+            dryBus = audioCtx.createGain(); dryBus.gain.value = 0.95;
+            revBus = audioCtx.createGain(); revBus.gain.value = 0.20;
             const reverb = audioCtx.createConvolver();
-            reverb.buffer = createImpulse(audioCtx, 1.8, 2.7);
+            reverb.buffer = createImpulse(audioCtx, IS_MOBILE ? 0.35 : 0.45, IS_MOBILE ? 3.5 : 3.2);
 
             dlyBus = audioCtx.createGain(); dlyBus.gain.value = 0;
             const delay = audioCtx.createDelay(1.0); delay.delayTime.value = 0.25;
@@ -2316,7 +2369,10 @@
         const buf = ctx.createBuffer(2, len, ctx.sampleRate);
         for (let ch = 0; ch < 2; ch++) {
             const d = buf.getChannelData(ch);
-            for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay) * 0.38;
+            for (let i = 0; i < len; i++) {
+                const fade = i < 48 ? i / 48 : 1;
+                d[i] = (Math.random() * 2 - 1) * fade * Math.pow(1 - i / len, decay) * 0.38;
+            }
         }
         return buf;
     }
@@ -2991,6 +3047,7 @@
     const drumCatSelect = document.getElementById("drumCatSelect");
     const drumStyleSelect = document.getElementById("drumStyleSelect");
     const pianoKeysEl = document.getElementById("pianoKeys");
+    const keyElMap = new Map();
 
     function populateDrumSubStyles(catId, preferredCompIdx = null) {
         drumStyleSelect.innerHTML = "";
@@ -3102,6 +3159,7 @@
 
     function renderKeyboard() {
         pianoKeysEl.innerHTML = "";
+        keyElMap.clear();
         const octCount = state.mode === "chord" ? 3 : state.octSpan;
         const startOct = state.mode === "chord" ? 4 : state.baseOct; // Belajar Akord wajib C4..C7 (3 oktaf)
         const startMidi = (startOct + 1) * 12; // C1=24, C4=60, C7=96
@@ -3125,6 +3183,7 @@
             el.dataset.midi = String(midi);
             el.dataset.pc = String(((midi % 12) + 12) % 12);
             addKeyLabel(el, midi, pcByOff.get(midi - startMidi));
+            keyElMap.set(midi, el);
             pianoKeysEl.appendChild(el);
         });
 
@@ -3140,6 +3199,7 @@
                 el.style.width = `${bPct}%`;
                 el.style.left = `${(i + 1) * wPct - bPct / 2}%`;
                 addKeyLabel(el, next, pcByOff.get(next - startMidi));
+                keyElMap.set(next, el);
                 pianoKeysEl.appendChild(el);
             }
         }
@@ -3148,7 +3208,7 @@
     }
 
     function updateKeyVisual(midi) {
-        const el = pianoKeysEl.querySelector(`[data-midi="${midi}"]`);
+        const el = keyElMap.get(midi) || pianoKeysEl.querySelector(`[data-midi="${midi}"]`);
         if (!el) return;
         el.classList.toggle("active", heldSources.has(midi));
         el.classList.toggle("sustained", sustainedMidis.has(midi));
@@ -3202,36 +3262,64 @@
     /* =====================================================================
        INPUT SENTUH, MOUSE & KEYBOARD QWERTY PC (FIXED!)
        ===================================================================== */
-    function getMidiFromPoint(x, y) {
-        const el = document.elementFromPoint(x, y);
-        const key = el && el.closest(".key-white, .key-black");
+    function getMidiFromEl(el) {
+        const key = el && el.closest ? el.closest(".key-white, .key-black") : null;
         return (key && pianoKeysEl.contains(key)) ? parseInt(key.dataset.midi, 10) : null;
     }
 
-    function reconcileTouches(e) {
+    function getMidiFromPoint(x, y) {
+        return getMidiFromEl(document.elementFromPoint(x, y));
+    }
+
+    pianoKeysEl.addEventListener("touchstart", e => {
         e.preventDefault();
         ensureAudio();
-        const curr = new Set();
-        for (let i = 0; i < e.touches.length; i++) {
-            const t = e.touches[i], id = t.identifier;
-            curr.add(id);
+        for (let i = 0; i < e.changedTouches.length; i++) {
+            const t = e.changedTouches[i], id = t.identifier;
+            const midi = getMidiFromEl(t.target);
+            const prev = activeTouches.get(id);
+            if (prev !== undefined && prev !== midi) {
+                releaseNote(prev, `touch:${id}`);
+                activeTouches.delete(id);
+            }
+            if (midi !== null && prev !== midi) {
+                activeTouches.set(id, midi);
+                pressNote(midi, `touch:${id}`);
+            }
+        }
+    }, { passive: false });
+
+    pianoKeysEl.addEventListener("touchmove", e => {
+        e.preventDefault();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+            const t = e.changedTouches[i], id = t.identifier;
             const midi = getMidiFromPoint(t.clientX, t.clientY);
             const prev = activeTouches.get(id);
             if (prev !== midi) {
                 if (prev !== undefined) releaseNote(prev, `touch:${id}`);
-                if (midi !== null) { activeTouches.set(id, midi); pressNote(midi, `touch:${id}`); }
-                else activeTouches.delete(id);
+                if (midi !== null) {
+                    activeTouches.set(id, midi);
+                    pressNote(midi, `touch:${id}`);
+                } else {
+                    activeTouches.delete(id);
+                }
             }
         }
-        for (const [id, midi] of Array.from(activeTouches.entries())) {
-            if (!curr.has(id)) { releaseNote(midi, `touch:${id}`); activeTouches.delete(id); }
+    }, { passive: false });
+
+    function endTouches(e) {
+        e.preventDefault();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+            const id = e.changedTouches[i].identifier;
+            const prev = activeTouches.get(id);
+            if (prev !== undefined) {
+                releaseNote(prev, `touch:${id}`);
+                activeTouches.delete(id);
+            }
         }
     }
-
-    pianoKeysEl.addEventListener("touchstart", reconcileTouches, { passive: false });
-    pianoKeysEl.addEventListener("touchmove", reconcileTouches, { passive: false });
-    pianoKeysEl.addEventListener("touchend", reconcileTouches, { passive: false });
-    pianoKeysEl.addEventListener("touchcancel", reconcileTouches, { passive: false });
+    pianoKeysEl.addEventListener("touchend", endTouches, { passive: false });
+    pianoKeysEl.addEventListener("touchcancel", endTouches, { passive: false });
 
     pianoKeysEl.addEventListener("mousedown", e => {
         if (e.button !== 0) return;
@@ -3343,6 +3431,30 @@
         drumStep = 0;
         updateLCD();
         drumCatSelect.blur();
+    });
+    function stepDrumBeat(delta) {
+        const total = COMPANIONS.length;
+        const nextIdx = ((state.compIdx + delta) % total + total) % total;
+        const nextComp = COMPANIONS[nextIdx];
+        state.compIdx = nextIdx;
+        if (state.rhythmCatId !== nextComp.cat) {
+            state.rhythmCatId = nextComp.cat;
+            drumCatSelect.value = state.rhythmCatId;
+            populateDrumSubStyles(state.rhythmCatId, nextIdx);
+        } else {
+            drumStyleSelect.value = String(nextIdx);
+            state.bpm = nextComp.bpm;
+            document.getElementById("bpmVal").textContent = String(state.bpm);
+            updateBeatLeds(-1, nextComp.meter);
+        }
+        drumStep = 0;
+        updateLCD();
+    }
+    document.getElementById("drumPrevBtn").addEventListener("click", e => {
+        stepDrumBeat(-1); e.currentTarget.blur();
+    });
+    document.getElementById("drumNextBtn").addEventListener("click", e => {
+        stepDrumBeat(1); e.currentTarget.blur();
     });
     drumStyleSelect.addEventListener("change", e => {
         state.compIdx = parseInt(e.target.value, 10);
@@ -3476,11 +3588,61 @@
     });
 
     const aboutModal = document.getElementById("aboutModal");
-    document.getElementById("aboutBtn").addEventListener("click", e => { aboutModal.classList.add("open"); e.currentTarget.blur(); });
-    document.getElementById("aboutCloseX").addEventListener("click", () => aboutModal.classList.remove("open"));
-    aboutModal.addEventListener("click", e => { if (e.target === aboutModal) aboutModal.classList.remove("open"); });
+    const exitCountdownNote = document.getElementById("exitCountdownNote");
+    let exitFlowActive = false;
+    let exitCloseTimer = null;
+    let exitTickTimer = null;
+
+    function clearExitTimers() {
+        if (exitCloseTimer) { clearTimeout(exitCloseTimer); exitCloseTimer = null; }
+        if (exitTickTimer) { clearInterval(exitTickTimer); exitTickTimer = null; }
+    }
+
+    function closeAboutOrFinishExit() {
+        const shouldFinishExit = exitFlowActive;
+        clearExitTimers();
+        exitFlowActive = false;
+        if (exitCountdownNote) exitCountdownNote.textContent = "";
+        aboutModal.classList.remove("open");
+        if (shouldFinishExit) performAppClose();
+    }
+
+    function performAppClose() {
+        clearExitTimers();
+        exitFlowActive = false;
+        if (exitCountdownNote) exitCountdownNote.textContent = "";
+        aboutModal.classList.remove("open");
+        try { if (document.fullscreenElement) document.exitFullscreen?.(); } catch (_) {}
+        try { screen.orientation?.unlock?.(); } catch (_) {}
+        try { if (navigator.app && typeof navigator.app.exitApp === "function") navigator.app.exitApp(); } catch (_) {}
+        try { window.close(); } catch (_) {}
+        try { self.close(); } catch (_) {}
+        try {
+            const w = window.open("", "_self");
+            if (w) w.close();
+        } catch (_) {}
+        setTimeout(() => {
+            document.getElementById("exitModal").classList.add("open");
+        }, 180);
+    }
+
+    document.getElementById("aboutBtn").addEventListener("click", e => {
+        clearExitTimers();
+        exitFlowActive = false;
+        if (exitCountdownNote) exitCountdownNote.textContent = "";
+        aboutModal.classList.add("open");
+        e.currentTarget.blur();
+    });
+    document.getElementById("aboutCloseX").addEventListener("click", closeAboutOrFinishExit);
+    aboutModal.addEventListener("click", e => { if (e.target === aboutModal) closeAboutOrFinishExit(); });
 
     document.getElementById("copyRekBtn").addEventListener("click", e => {
+        if (exitFlowActive && exitCloseTimer) {
+            clearExitTimers();
+            if (exitCountdownNote) {
+                exitCountdownNote.textContent = "Auto-tutup dijeda — silakan tutup lewat ✕ setelah selesai.";
+            }
+        }
         const btn = e.currentTarget, rek = "6872337080";
         const done = () => { btn.textContent = "✓ Tersalin"; setTimeout(() => { btn.textContent = "Salin"; }, 2200); };
         const fb = () => {
@@ -3495,25 +3657,31 @@
         else fb();
     });
 
-    // Tombol EXIT: mencoba menutup tab / keluar aplikasi semaksimal mungkin yang diizinkan browser
-    document.getElementById("exitBtn").addEventListener("click", () => {
+    // Tombol EXIT: tampilkan jendela ABOUT selama 3 detik (bisa dijeda jika user menyalin rekening), lalu tutup aplikasi
+    document.getElementById("exitBtn").addEventListener("click", e => {
         allNotesOff();
         stopDrum();
         if (audioCtx) { try { audioCtx.suspend(); } catch (_) {} }
-        try { if (document.fullscreenElement) document.exitFullscreen?.(); } catch (_) {}
-        try { screen.orientation?.unlock?.(); } catch (_) {}
-        try { if (navigator.app && typeof navigator.app.exitApp === "function") navigator.app.exitApp(); } catch (_) {}
-        try { window.close(); } catch (_) {}
-        try { self.close(); } catch (_) {}
-        try {
-            const w = window.open("", "_self");
-            if (w) w.close();
-        } catch (_) {}
-        setTimeout(() => {
-            document.getElementById("exitModal").classList.add("open");
-        }, 180);
+        clearExitTimers();
+        exitFlowActive = true;
+        let secsLeft = 3;
+        if (exitCountdownNote) exitCountdownNote.textContent = `Menutup aplikasi dalam ${secsLeft} detik… (klik Salin untuk menjeda)`;
+        aboutModal.classList.add("open");
+        exitTickTimer = setInterval(() => {
+            secsLeft--;
+            if (secsLeft > 0 && exitCountdownNote) {
+                exitCountdownNote.textContent = `Menutup aplikasi dalam ${secsLeft} detik… (klik Salin untuk menjeda)`;
+            } else if (exitTickTimer) {
+                clearInterval(exitTickTimer);
+                exitTickTimer = null;
+            }
+        }, 1000);
+        exitCloseTimer = setTimeout(performAppClose, 3000);
+        e.currentTarget.blur();
     });
     document.getElementById("reopenBtn").addEventListener("click", () => {
+        clearExitTimers();
+        exitFlowActive = false;
         document.getElementById("exitModal").classList.remove("open");
         ensureAudio();
     });
@@ -3842,7 +4010,7 @@
     });
 
     
-    const APP_VERSION = "2.1";
+    const APP_VERSION = "2.2";
     const CACHE_PREFIX = "domisol-vk-";
     const VERSION_CHECK_INTERVAL_MS = 30 * 60 * 1000;
 
@@ -4049,6 +4217,9 @@
 
     initServiceWorker();
 
+
+    // Pre-warm audio context & buffers on the very first user gesture anywhere in the app
+    document.addEventListener("pointerdown", () => ensureAudio(), { once: true, passive: true });
 
     // Boot
     try {
