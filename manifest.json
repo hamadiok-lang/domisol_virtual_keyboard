@@ -1,25 +1,51 @@
 {
-  "name": "DOMISOL Virtual Keyboard",
+  "id": "./index.html",
+  "name": "DOMISOL Virtual Keyboard v2.0",
   "short_name": "DOMISOL",
-  "description": "Virtual Keyboard 128 suara GM1 + 20 companion drum & perkusi, 100% offline di Android & PC.",
-  "start_url": "./",
+  "description": "Synthesizer dan keyboard virtual GM-128 offline untuk PC dan Android.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "landscape",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#090d14",
+  "theme_color": "#0f1428",
+  "categories": [
+    "music",
+    "education",
+    "entertainment"
+  ],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
