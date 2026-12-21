@@ -1,6 +1,6 @@
 {
   "id": "./index.html",
-  "name": "DOMISOL Virtual Keyboard v2.0",
+  "name": "DOMISOL Virtual Keyboard v2.1",
   "short_name": "DOMISOL",
   "description": "Synthesizer dan keyboard virtual GM-128 offline untuk PC dan Android.",
   "lang": "id",
@@ -14,6 +14,12 @@
     "minimal-ui"
   ],
   "orientation": "landscape",
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
   "background_color": "#090d14",
   "theme_color": "#0f1428",
   "categories": [

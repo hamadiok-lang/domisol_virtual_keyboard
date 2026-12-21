@@ -1,27 +1,23 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-
-<!-- Preview Link WhatsApp (Open Graph) -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="DOMISOL Virtual Keyboard" />
-<meta property="og:description" content="Keyboard virtual untuk latihan solfège (Do-Re-Mi), not angka, dan akord di PC & Android." />
-<meta property="og:url" content="https://hamadiok-lang.github.io/domisol_virtual_keyboard/" />
-<meta property="og:image" content="https://hamadiok-lang.github.io/domisol_virtual_keyboard/icon-512.png" />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="512" />
-<meta property="og:image:height" content="512" />
-
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="DOMISOL Virtual Keyboard" />
-<meta name="twitter:description" content="Keyboard virtual untuk latihan solfège (Do-Re-Mi), not angka, dan akord di PC & Android." />
-<meta name="twitter:image" content="https://hamadiok-lang.github.io/domisol_virtual_keyboard/icon-512.png" />
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#0f1428">
     <meta name="application-name" content="DOMISOL Virtual Keyboard">
-    <meta name="description" content="DOMISOL Virtual Keyboard v2.0 (GM-128) — Synthesizer dan keyboard virtual offline untuk PC dan Android.">
+    <meta name="description" content="DOMISOL Virtual Keyboard v2.1 (GM-128) — Synthesizer dan keyboard virtual offline untuk PC dan Android.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="DOMISOL Virtual Keyboard v2.1">
+    <meta property="og:description" content="Synthesizer dan keyboard virtual GM-128 offline untuk latihan solfège (Do-Re-Mi), not angka, dan akord di PC &amp; Android.">
+    <meta property="og:url" content="https://hamadiok-lang.github.io/domisol_virtual_keyboard/">
+    <meta property="og:image" content="https://hamadiok-lang.github.io/domisol_virtual_keyboard/og-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="DOMISOL Virtual Keyboard v2.1">
+    <meta name="twitter:description" content="Synthesizer dan keyboard virtual GM-128 offline untuk latihan solfège (Do-Re-Mi), not angka, dan akord di PC &amp; Android.">
+    <meta name="twitter:image" content="https://hamadiok-lang.github.io/domisol_virtual_keyboard/og-preview.jpg">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -31,12 +27,12 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-    <title>DOMISOL Virtual Keyboard v2.0</title>
+    <title>DOMISOL Virtual Keyboard v2.1</title>
     <style>
         /* =====================================================================
-           DOMISOL VIRTUAL KEYBOARD v2.0 (GM-128 STUDIO)
+           DOMISOL VIRTUAL KEYBOARD v2.1 (GM-128 STUDIO)
            100% Offline Web Audio API Synthesizer · PC & Android PWA
-           Aturan Versi: minor maks 9 → rollover mayor+1, minor=0 (v1.9 → v2.0)
+           Aturan Versi: minor maks 9 → rollover mayor+1, minor=0 (v2.0 → v2.1)
            ===================================================================== */
 
         /* =====================================================================
@@ -690,7 +686,6 @@
             color: var(--accent-text);
         }
 
-        .mode-lbl-short { display: none; }
 
         .top-actions {
             display: flex;
@@ -1046,6 +1041,28 @@
             min-width: 30px;
             cursor: pointer;
             flex-shrink: 0;
+        }
+
+        .tr-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            flex-wrap: nowrap;
+            min-width: 0;
+        }
+        .tr-group {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            flex: 0 0 auto;
+            flex-shrink: 0;
+        }
+        #labelModeSelect {
+            flex: 1 1 0;
+            width: 0;
+            min-width: 0;
+            max-width: 112px;
         }
 
         .slider-row {
@@ -1434,8 +1451,8 @@
         }
         .donate-quote {
             font-style: italic;
-            font-size: 0.86rem;
-            line-height: 1.42;
+            font-size: 0.81rem;
+            line-height: 1.45;
             color: var(--text-main);
         }
         .bank-box {
@@ -1508,8 +1525,6 @@
             .top-bar { min-height: 24px; gap: 5px; }
             .brand-title { font-size: 0.76rem; }
             .brand-badge { display: none; }
-            .mode-lbl-full { display: none; }
-            .mode-lbl-short { display: inline; }
             .mode-btn { padding: 3px 8px; font-size: 0.62rem; }
             .btn { padding: 3px 7px; font-size: 0.62rem; }
             .btn-sq { width: 22px; height: 22px; font-size: 0.68rem; }
@@ -1528,6 +1543,12 @@
             .arr-btn .arr-sub { display: none; }
             .btn-sus { height: 22px; font-size: 0.58rem; padding: 2px 6px; }
             .pill { font-size: 0.6rem; min-width: 24px; padding: 1px 4px; }
+            .tr-row { gap: 3px; }
+            .tr-group { gap: 2px; }
+            .tr-group .lbl { font-size: 0.54rem; }
+            .tr-group .btn-sq { width: 20px; height: 20px; font-size: 0.66rem; }
+            .tr-group .pill { min-width: 24px; padding: 1px 2px; font-size: 0.56rem; }
+            #labelModeSelect { max-width: 82px; height: 22px; font-size: 0.54rem; padding: 1px 2px; }
             .slider-row { grid-template-columns: 40px minmax(0, 1fr) 28px; gap: 4px; }
             .slider-val { font-size: 0.58rem; }
             .slider { height: 5px; }
@@ -1547,7 +1568,9 @@
             .modal-hdr { padding: 6px 12px; }
             .modal-hdr h2 { font-size: 0.88rem; }
             .about-grid { padding: 8px 12px; gap: 10px; }
-            .about-col, .about-list, .donate-quote { font-size: 0.7rem; gap: 4px; }
+            .about-col, .about-list { font-size: 0.7rem; gap: 4px; }
+            .donate-panel { padding: 9px 11px; gap: 8px; }
+            .donate-quote { font-size: 0.64rem; line-height: 1.36; }
             .bank-no { font-size: 1rem; }
             .bank-an { font-size: 0.68rem; }
             .btn-copy-inline { padding: 5px 10px; font-size: 0.68rem; }
@@ -1570,19 +1593,15 @@
         </div>
 
         <div class="mode-toggle" role="tablist" aria-label="Mode Aplikasi">
-            <button type="button" class="mode-btn active" id="modePianoBtn" role="tab" aria-selected="true">
-                <span class="mode-lbl-full">Piano Utama</span><span class="mode-lbl-short">Piano</span>
-            </button>
-            <button type="button" class="mode-btn" id="modeChordBtn" role="tab" aria-selected="false">
-                <span class="mode-lbl-full">Belajar Akord</span><span class="mode-lbl-short">Akord</span>
-            </button>
+            <button type="button" class="mode-btn active" id="modePianoBtn" role="tab" aria-selected="true">Piano</button>
+            <button type="button" class="mode-btn" id="modeChordBtn" role="tab" aria-selected="false">Akord</button>
         </div>
 
         <div class="top-actions">
             <button type="button" class="btn btn-sq" id="fsBtn" title="Layar Penuh">⛶</button>
             <button type="button" class="btn btn-install" id="installBtn" title="Install Aplikasi">📲 Install</button>
             <button type="button" class="btn btn-about" id="aboutBtn">ABOUT</button>
-            <span class="version-badge" id="versionBadge" title="Versi Aplikasi (minor maks 9)">v2.0</span>
+            <span class="version-badge" id="versionBadge" title="Versi Aplikasi (minor maks 9)">v2.1</span>
             <button type="button" class="btn btn-exit" id="exitBtn">EXIT</button>
         </div>
     </header>
@@ -1696,14 +1715,14 @@
                         </select>
                     </div>
                 </div>
-                <div class="row" style="justify-content:space-between;">
-                    <div class="row" style="gap:4px;">
+                <div class="tr-row">
+                    <div class="tr-group">
                         <span class="lbl">TR</span>
                         <button type="button" class="btn btn-sq" id="trDown" aria-label="Turun Transpose">−</button>
                         <span class="pill" id="trValue" title="Klik untuk reset ke 0">0</span>
                         <button type="button" class="btn btn-sq" id="trUp" aria-label="Naik Transpose">+</button>
                     </div>
-                    <select id="labelModeSelect" aria-label="Label Tuts" style="max-width:118px;">
+                    <select id="labelModeSelect" aria-label="Label Tuts">
                         <option value="note" selected>Not (C4)</option>
                         <option value="solfa">DoReMi</option>
                         <option value="num">Not Angka</option>
@@ -1836,12 +1855,12 @@
     <div class="modal-backdrop" id="aboutModal">
         <div class="modal-card">
             <div class="modal-hdr">
-                <h2>Tentang DOMISOL Virtual Keyboard v2.0</h2>
+                <h2>Tentang DOMISOL Virtual Keyboard v2.1</h2>
                 <button type="button" class="btn btn-x" id="aboutCloseX" aria-label="Tutup">✕</button>
             </div>
             <div class="about-grid">
                 <div class="about-col">
-                    <p><strong>DOMISOL Virtual Keyboard v2.0 (GM-128)</strong> — Synthesizer &amp; keyboard virtual lengkap yang berjalan offline di PC dan Android.</p>
+                    <p><strong>DOMISOL Virtual Keyboard v2.1 (GM-128)</strong> — Synthesizer &amp; keyboard virtual lengkap yang berjalan offline di PC dan Android.</p>
                     <ul class="about-list">
                         <li>✔ 128 suara General MIDI 1 dalam 16 kategori</li>
                         <li>✔ 22 Rhythm (6 kategori) + 6 tombol Arranger (Intro, Main-A/B, Fill-A/B, Ending)</li>
@@ -1851,7 +1870,7 @@
                 </div>
                 <div class="about-col">
                     <div class="donate-panel">
-                        <p class="donate-quote">Dibuat gratis untuk menemani musik dan pelayanan Anda. Dukungan Anda sangat berarti. Terima kasih. ~HMA~</p>
+                        <p class="donate-quote">Aplikasi ini dibagikan gratis untuk menemani waktu belajar, bermusik, dan pelayanan Anda. Tidak ada keharusan apa pun — cukup nikmati dan manfaatkan sebaik-baiknya. Bila suatu saat Anda merasa terbantu dan berkenan mendukung pengembangannya secara sukarela, dukungan Anda sangat berarti. Terima kasih. ~HMA~</p>
                         <div class="bank-box">
                             <div class="bank-meta">
                                 <span class="bank-tag">BANK BCA</span>
@@ -3823,7 +3842,7 @@
     });
 
     
-    const APP_VERSION = "2.0";
+    const APP_VERSION = "2.1";
     const CACHE_PREFIX = "domisol-vk-";
     const VERSION_CHECK_INTERVAL_MS = 30 * 60 * 1000;
 
@@ -3980,14 +3999,15 @@
         if (!("serviceWorker" in navigator)) return;
         if (location.protocol !== "http:" && location.protocol !== "https:") return;
 
+        const hadController = Boolean(navigator.serviceWorker.controller);
         navigator.serviceWorker.addEventListener("controllerchange", () => {
-            if (waitingWorker || pendingRemoteVersion) {
+            if (hadController || waitingWorker || pendingRemoteVersion) {
                 triggerHardReload();
             }
         });
 
         window.addEventListener("load", () => {
-            navigator.serviceWorker.register("./sw.js", { scope: "./" }).then(reg => {
+            navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).then(reg => {
                 swRegistration = reg;
 
                 if (reg.waiting && navigator.serviceWorker.controller) {

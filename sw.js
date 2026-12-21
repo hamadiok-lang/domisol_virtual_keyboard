@@ -1,8 +1,8 @@
 /* =====================================================================
-   DOMISOL VIRTUAL KEYBOARD v2.0 — Service Worker (PC & Android PWA)
+   DOMISOL VIRTUAL KEYBOARD v2.1 — Service Worker (PC & Android PWA)
    Pastikan CACHE_NAME selalu dinaikkan setiap rilis versi baru di GitHub.
    ===================================================================== */
-const CACHE_NAME = "domisol-vk-v2.0";
+const CACHE_NAME = "domisol-vk-v2.1";
 const CACHE_PREFIX = "domisol-vk-";
 
 const CORE_ASSETS = [
@@ -20,9 +20,22 @@ const CORE_ASSETS = [
 
 self.addEventListener("install", event => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then(cache =>
-            cache.addAll(CORE_ASSETS)
-        )
+        caches.open(CACHE_NAME).then(async cache => {
+            const results = await Promise.allSettled(
+                CORE_ASSETS.map(async url => {
+                    const res = await fetch(new Request(url, { cache: "reload" }));
+                    if (!res.ok) {
+                        throw new Error(`HTTP ${res.status}: ${url}`);
+                    }
+                    await cache.put(url, res);
+                })
+            );
+            results.forEach((result, idx) => {
+                if (result.status === "rejected") {
+                    console.warn("[DOMISOL SW] Gagal precache:", CORE_ASSETS[idx], result.reason);
+                }
+            });
+        }).then(() => self.skipWaiting())
     );
 });
 
@@ -67,10 +80,10 @@ self.addEventListener("fetch", event => {
         return;
     }
 
-    // 2. Navigasi HTML (index.html): Network-first, fallback cache saat offline
+    // 2. Navigasi HTML (index.html): Network-first (no-cache), fallback cache saat offline
     if (req.mode === "navigate" || url.pathname.endsWith("/index.html") || url.pathname.endsWith("/")) {
         event.respondWith(
-            fetch(req)
+            fetch(req, { cache: "no-cache" })
                 .then(res => {
                     if (res && res.ok) {
                         const clone = res.clone();
